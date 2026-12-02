@@ -46,7 +46,9 @@
             @else
                 <a href="{{ route('lang.switch', 'ar') }}" class="lang-btn">🌐 العربية</a>
             @endif
-            <a href="{{ route('portfolio.admin') }}" class="lang-btn" style="color: #818cf8;">⚙️ {{ $lang == 'ar' ? 'الإدارة' : 'Admin' }}</a>
+            @if(session('is_admin'))
+                <a href="{{ route('portfolio.admin') }}" class="lang-btn" style="color: #818cf8;">⚙️ {{ $lang == 'ar' ? 'الإدارة' : 'Admin' }}</a>
+            @endif
         </div>
     </nav>
 
