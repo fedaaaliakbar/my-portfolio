@@ -186,12 +186,7 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .project-body {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
+        .project-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; text-align: center; }
 
         .project-body h3 {
             margin: 0 0 10px;
@@ -205,12 +200,7 @@
             flex-grow: 1;
         }
 
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 18px;
-        }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; justify-content: center; }
 
         .tag {
             font-size: 12px;
@@ -253,7 +243,7 @@
             <p>{{ $profile ? ($lang == 'ar' ? $profile->bio_ar : $profile->bio_en) : ($lang == 'ar' ? 'قم بإضافة بياناتك الشخصية ومشاريعك من لوحة الإدارة.' : 'Add your profile details and projects from the admin panel.') }}</p>
             <div class="hero-buttons">
                 @if($profile && $profile->cv_file)
-                <a href="{{ asset('assets/' . $profile->cv_file) }}" download class="btn-primary">
+                <a href="/assets/{{ $profile->cv_file }}" download class="btn-primary">
                     📄 {{ $lang == 'ar' ? 'تحميل السيرة الذاتية (C.V)' : 'Download C.V (PDF)' }}
                 </a>
                 @endif
@@ -289,7 +279,7 @@
             @foreach($projects as $project)
             <div class="project-card">
                 @if($project->image)
-                <img src="{{ asset('storage/' . $project->image) }}" alt="Project" class="project-img">
+                <img src="/assets/{{ $project->image }}" alt="Project" class="project-img">
                 @else
                 <div class="project-img" style="display:flex; align-items:center; justify-content:center; color:#475569; font-weight:bold;">Laravel Project</div>
                 @endif
